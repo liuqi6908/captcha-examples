@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Cap 示例</title>
+</head>
+
+<body>
+  <main class="demo-page">
+    <div class="demo-layout">
+      <header class="demo-header">
+        <div>
+          <p class="eyebrow">HTML + 本地静态资源</p>
+          <h1>HTML 接入 Cap 验证码</h1>
+          <p class="subtitle">本示例直接从本地 Cap 服务加载组件静态资源，演示可见组件、浮动模式和程序化模式三种接入方式。</p>
+        </div>
+        <div class="status-strip" aria-label="Cap 配置">
+          <div class="status-row">
+            <span>框架</span>
+            <strong>HTML</strong>
+          </div>
+          <div class="status-row">
+            <span>站点密钥</span>
+            <strong data-config="site-key">读取中</strong>
+          </div>
+          <div class="status-row">
+            <span>Cap 服务地址</span>
+            <strong data-config="base-url">读取中</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="demo-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">表单验证</h2>
+              <p class="panel-copy">组件会向表单注入 `cap-token`，提交时由本地 `/api/verify` 完成服务端校验。</p>
+            </div>
+            <span class="badge">本地脚本</span>
+          </div>
+
+          <form class="demo-form" data-demo-form>
+            <div class="field-grid">
+              <label class="field">
+                <span>邮箱</span>
+                <input name="email" type="email" value="demo@example.com" required />
+              </label>
+              <label class="field">
+                <span>主题</span>
+                <input name="subject" value="HTML Cap 示例" required />
+              </label>
+              <label class="field full">
+                <span>内容</span>
+                <textarea name="message" required>这是一条受 Cap 保护的本地表单提交。</textarea>
+              </label>
+            </div>
+
+            <div class="widget-controls">
+              <label class="control-field">
+                <span>组件语言</span>
+                <select data-language></select>
+              </label>
+              <label class="switch-field">
+                <span>显示署名</span>
+                <input type="checkbox" data-credits checked />
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="widget-wrap">
+              <cap-widget data-cap-widget required></cap-widget>
+              <span class="token-chip" data-token-chip>尚未生成令牌</span>
+            </div>
+
+            <div class="actions">
+              <button class="button" type="submit" data-submit>提交并校验</button>
+              <button class="button secondary" type="button" data-reset>重置组件</button>
+            </div>
+          </form>
+
+          <div class="notice shared-notice" data-notice>等待 Cap 完成验证。</div>
+
+          <div class="mode-box">
+            <div>
+              <h3 class="panel-title">浮动模式验证</h3>
+              <p class="panel-copy">点击按钮后由本地 `assets/floating.js` 弹出组件，令牌生成后继续执行服务端校验。</p>
+            </div>
+            <button
+              class="button secondary"
+              type="button"
+              data-floating-trigger
+              data-cap-floating="#html-floating-cap"
+              data-cap-floating-position="bottom"
+            >
+              运行浮动验证
+            </button>
+            <cap-widget id="html-floating-cap" class="floating-widget" data-floating-widget></cap-widget>
+          </div>
+
+          <div class="mode-box">
+            <div>
+              <h3 class="panel-title">后台动作验证</h3>
+              <p class="panel-copy">不渲染可见组件，点击后直接调用 `window.Cap().solve()` 并进行服务端校验。</p>
+            </div>
+            <button class="button secondary" type="button" data-programmatic>运行程序化验证</button>
+          </div>
+        </div>
+
+        <aside class="panel event-log">
+          <div>
+            <h2 class="panel-title">事件日志</h2>
+            <p class="panel-copy">验证完成、验证进度、验证错误、服务端校验的最新状态。</p>
+          </div>
+          <div class="log-list" data-log-list></div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
